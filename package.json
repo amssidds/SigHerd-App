@@ -1,0 +1,15 @@
+{
+  "name": "sigherd-app",
+  "version": "0.1.0",
+  "description": "Self-hosted email signature manager for Outlook Classic. Works with any email host, no Microsoft 365 needed.",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "Ameen Siddiqui",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "reset-password": "node server/reset-password.js"
+  }
+}

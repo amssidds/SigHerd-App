@@ -1,0 +1,18 @@
+services:
+  sigherd:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - sigherd-data:/data
+    environment:
+      # The address you open in the browser. Set this when you use https.
+      PUBLIC_URL: ""
+      # Set to 1 when SigHerd is behind your own reverse proxy (Caddy, nginx, Traefik).
+      TRUST_PROXY: "0"
+      # Banner dates use this time zone.
+      TZ: UTC
+
+volumes:
+  sigherd-data:

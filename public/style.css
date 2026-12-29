@@ -1,0 +1,143 @@
+@font-face {
+  font-family: Geist;
+  src: url(/fonts/geist.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* light-dark(light, dark) follows the device */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #07130d);
+  --card: light-dark(#ffffff, #10231a);
+  --soft: light-dark(#e8f4ed, #133224);
+  --ink: light-dark(#0a1f14, #f2f6f3);
+  --muted: light-dark(#3f5c4c, #a9c2b4);
+  --line: light-dark(#cfe0d6, #26443a);
+  --brand: light-dark(#006039, #2bb673);
+  --on-brand: light-dark(#ffffff, #03140b);
+  --wait: light-dark(#8a5200, #f0b54a);
+  --bad: light-dark(#b42318, #ff8a7a);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 Geist, "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2 { margin: 0; line-height: 1.2; letter-spacing: -.02em; }
+h1 { font-size: 30px; }
+h2 { font-size: 20px; }
+a { color: var(--brand); }
+p { margin: 8px 0 0; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* Header */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.top nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.top nav a { padding: 7px 12px; border-radius: 8px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { background: var(--soft); color: var(--brand); }
+.who { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 19px; font-weight: 700; text-decoration: none; }
+
+/* Pages */
+.page { display: grid; gap: 24px; max-width: 1140px; margin: 0 auto; padding: 36px 28px 72px; }
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.card { min-width: 0; padding: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.sign-in { display: grid; gap: 22px; width: min(400px, 100% - 40px); margin: 12vh auto; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.card > .actions, .card > .form { margin-top: 18px; }
+.empty { padding: 18px 0; color: var(--muted); }
+
+/* Buttons and fields */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: 1px solid var(--brand);
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { opacity: .9; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--brand); opacity: 1; }
+.btn.small { padding: 5px 11px; font-size: 14px; }
+.form { display: grid; gap: 16px; max-width: 520px; }
+label { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; }
+label small { color: var(--muted); font-size: 13px; font-weight: 400; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.title select { width: auto; }
+textarea, pre, code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+textarea { line-height: 1.5; resize: vertical; }
+pre { overflow-x: auto; margin: 14px 0; padding: 14px 16px; border-radius: 10px; background: #0d2318; color: #d9f2e3; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips code { padding: 3px 8px; border-radius: 6px; background: var(--soft); }
+
+/* Tables and status */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); font-size: 13px; }
+tr:last-child td { border-bottom: 0; }
+td .actions { flex-wrap: nowrap; justify-content: flex-end; }
+.tag { padding: 3px 10px; border-radius: 6px; background: var(--soft); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tag.ok { color: var(--brand); }
+.tag.wait { color: var(--wait); }
+.tag.bad { color: var(--bad); }
+
+/* Start page */
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.number { display: grid; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.number span { color: var(--muted); font-size: 14px; }
+.number b { font-size: 32px; }
+.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.steps a { font-size: 17px; font-weight: 600; }
+.steps p { margin: 2px 0 0; }
+
+/* Design page. The preview stays white, like the email it stands for. */
+.editor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.editor > div { display: grid; gap: 16px; align-content: start; }
+iframe { width: 100%; height: 470px; border: 1px solid var(--line); border-radius: 9px; background: #ffffff; }
+
+dialog { width: min(560px, 100% - 32px); padding: 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); }
+dialog::backdrop { background: rgb(4 24 14 / .55); }
+dialog header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+
+.toast { position: fixed; left: 50%; bottom: 28px; padding: 12px 20px; border-radius: 10px; background: #006039; color: #ffffff; font-weight: 600; transform: translateX(-50%); visibility: hidden; }
+.toast.show { visibility: visible; }
+.toast.bad { background: #b42318; }
+
+@media (max-width: 860px) {
+  .editor { grid-template-columns: minmax(0, 1fr); }
+  .top, .page { padding-inline: 18px; }
+  .who span { display: none; }
+}
